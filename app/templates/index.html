@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Disease Detector</title>
+<style>
+ :root{--g:#2e6b3a;--bg:#f4f7f2;--card:#fff;--ink:#1d2a1f;--mute:#5d6b60}
+ *{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+ header{background:var(--g);color:#fff;padding:20px 16px;text-align:center} header h1{margin:0;font-size:1.5rem}
+ main{max-width:720px;margin:0 auto;padding:16px}
+ .card{background:var(--card);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 4px #0002}
+ input[type=file]{width:100%;padding:14px;border:2px dashed #9db8a3;border-radius:8px}
+ button{margin-top:12px;width:100%;padding:13px;border:0;border-radius:8px;background:var(--g);color:#fff;font-size:1rem}
+ .pics{display:flex;gap:12px;flex-wrap:wrap} figure{margin:0;flex:1 1 220px} img{width:100%;border-radius:8px}
+ figcaption{font-size:.85rem;color:var(--mute);text-align:center}
+ .bar{height:10px;background:#e3eae1;border-radius:5px;overflow:hidden} .bar i{display:block;height:100%;background:var(--g)}
+ .warn{background:#fff4d6;border-left:4px solid #d99a00;padding:10px;border-radius:6px}
+ .err{background:#fde8e6;border-left:4px solid #c0392b;padding:10px;border-radius:6px}
+ small{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><h1>Plant Disease Detector</h1><div>Upload a leaf photo for an instant check</div></header>
+<main>
+ <form class="card" method="post" enctype="multipart/form-data"
+       onsubmit="this.querySelector('button').textContent='Analysing...'">
+  <input type="file" name="file" accept="image/jpeg,image/png,image/webp" required>
+  <button>Detect disease</button>
+  <p><small>Best results: one leaf, filling the frame, in even light on a plain background.</small></p>
+ </form>
+ {% if error %}<p class="err">{{ error }}</p>{% endif %}
+ {% if result %}
+ <section class="card">
+  <h2>Detected: {{ result.crop }} &ndash; {{ result.disease }}</h2>
+  <p>Confidence: <b>{{ '%.1f'|format(result.confidence*100) }}%</b></p>
+  <div class="bar"><i style="width:{{ result.confidence*100 }}%"></i></div>
+  {% if result.low %}<p class="warn">Low confidence. Retake the photo, or ask a local agriculture expert before acting.</p>{% endif %}
+  <h3>Suggested action</h3>
+  <p>{{ result.advice }}</p>
+  <p><small>General guidance only. Confirm the diagnosis and check locally approved products and label directions before spraying.</small></p>
+  <div class="pics">
+   <figure><img src="{{ result.image }}" alt="Uploaded leaf"><figcaption>Your image</figcaption></figure>
+   <figure><img src="{{ result.overlay }}" alt="Grad-CAM heatmap"><figcaption>Grad-CAM: red areas influenced the result most</figcaption></figure>
+  </div>
+  <h3>Top 3</h3>
+  {% for name, p in result.top %}<div>{{ name }} &mdash; {{ '%.1f'|format(p*100) }}%</div>{% endfor %}
+  <p><small>Analysed in {{ '%.0f'|format(result.latency_ms) }} ms</small></p>
+ </section>
+ {% endif %}
+ <details class="card"><summary>Supported crops and conditions ({{ classes|length }})</summary>
+  <ul>{% for c in classes %}<li>{{ c.replace('___', ' - ').replace('_', ' ') }}</li>{% endfor %}</ul>
+  <small>A photo of anything else will still be assigned to one of these classes.</small>
+ </details>
+</main>
+</body>
+</html>
