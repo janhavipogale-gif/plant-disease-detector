@@ -1,0 +1,77 @@
+{
+ "n_test": 8156,
+ "test": {
+  "accuracy": 0.9831,
+  "precision_macro": 0.9784,
+  "recall_macro": 0.9764,
+  "f1_macro": 0.9773,
+  "precision_weighted": 0.9832,
+  "recall_weighted": 0.9831,
+  "f1_weighted": 0.9831
+ },
+ "errors": 138,
+ "top3_accuracy": 0.9991417361451692,
+ "top_confusions": [
+  [
+   10,
+   "Tomato - Spider mites Two-spotted spider mite",
+   "Tomato - Target Spot"
+  ],
+  [
+   10,
+   "Corn (maize) - Cercospora leaf spot Gray leaf spot",
+   "Corn (maize) - Northern Leaf Blight"
+  ],
+  [
+   7,
+   "Pepper, bell - Bacterial spot",
+   "Pepper, bell - healthy"
+  ],
+  [
+   6,
+   "Tomato - Target Spot",
+   "Tomato - Spider mites Two-spotted spider mite"
+  ],
+  [
+   6,
+   "Corn (maize) - Northern Leaf Blight",
+   "Corn (maize) - Cercospora leaf spot Gray leaf spot"
+  ]
+ ],
+ "weakest_classes": [
+  [
+   "Corn (maize) - Cercospora leaf spot Gray leaf spot",
+   0.8701,
+   77
+  ],
+  [
+   "Tomato - Early blight",
+   0.8874,
+   151
+  ],
+  [
+   "Pepper, bell - Bacterial spot",
+   0.9267,
+   150
+  ],
+  [
+   "Tomato - Target Spot",
+   0.9336,
+   211
+  ],
+  [
+   "Tomato - Leaf Mold",
+   0.9444,
+   144
+  ]
+ ],
+ "latency_ms": {
+  "median": 53.0,
+  "p95": 55.6
+ },
+ "plantdoc": {
+  "n": 236,
+  "accuracy": 0.2585,
+  "crop_accuracy": 0.5466
+ }
+}
